@@ -50,13 +50,26 @@ const Navbar = () => {
                             </div>
                         </div>
                     </div> 
-                    : <button onClick={() => navigate('/login')} className='bg-primary text-white px-8 py-3 rounded-full font-light hidden md:block'>Create account</button>
+                    : // Navbar.jsx
+<button
+  type="button"
+  onClick={() => {
+    // make sure context state is cleared too
+    setToken('');
+    localStorage.removeItem('token');
+    navigate('/login?mode=signup'); // optional: jump straight to Sign Up tab
+  }}
+  className="bg-primary text-white px-8 py-3 rounded-full font-light hidden md:block"
+>
+  Create account
+</button>
+
                 }
                 
                 <img onClick={() => setShowMenu(true)} className='w-6 md:hidden' src={assets.menu_icon} alt=''/>
 
                 {/* ---- Mobile Menu ---- */}
-                <div className={` ${showMenu ? 'fixed w-full' : 'h-0 w-0'} md:hidden right-0 top-0 botton-0 z-20 overflow-hidden bg-white transition-all`} >
+                <div className={` ${showMenu ? 'fixed w-full' : 'h-0 w-0'} md:hidden right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`} >
                     <div className='flex items-center justify-between px-5 py-6'>
                         <img className='w-36' src={assets.logo} alt=''/>
                         <img className='w-7' onClick={() => setShowMenu(false)} src={assets.cross_icon} alt=''/>
